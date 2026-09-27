@@ -1,4 +1,4 @@
-package transfer
+package transfer// {{{
 
 import (
 	"archive/zip"
@@ -11,7 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-)
+)// }}}
 
 type FileType int
 
@@ -195,19 +195,12 @@ func Unzip(sourceZipPath, targetDir string) error {// {{{
 	return nil
 }// }}}
 
-func ResolveData(paths []string) FileType {// {{{
-	files := 0
-	for _, p := range paths {
-		if fi, err := os.Stat(p); err != nil {
-			continue
-		} else if fi.IsDir() {
-			return MULTIPLE_FILE
-		} else {
-			files++
-			if files > 1 {
-				return MULTIPLE_FILE
-			}
-		}
+func ResolveData(path []string) FileType {// {{{
+	n:=len(path)
+	if n>1{
+		return MULTIPLE_FILE
+	}else if n==1{
+		return SINGLE_FILE
 	}
-	return SINGLE_FILE
+	return 0
 }// }}}
