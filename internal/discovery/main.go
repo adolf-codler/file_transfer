@@ -85,7 +85,7 @@ func ListenBroadcast(broadPort string)(net.UDPAddr, error){// {{{
 func getSubnet()(string, error){// {{{
 	addrs, err := net.InterfaceAddrs()
 	if err != nil {
-		return "", err
+		return "", fmt.Errorf("Unicast interface error: %v", err) 
 	}
 	for _, address := range addrs {
 		if ipnet, ok := address.(*net.IPNet); ok && !ipnet.IP.IsLoopback() {

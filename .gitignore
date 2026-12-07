@@ -5,3 +5,4 @@ rec/
 bin/
 temp.go
 docs/
+app.logs
